@@ -1,6 +1,6 @@
 import tensorflow as tf
 import tensorflow_datasets as tfds
-from tensorflow.keras.application
+from tensorflow.keras.applications import MobileNetV2
 # image size setting
 img_size = (224,224)
 batch_size = 16
@@ -33,7 +33,7 @@ def preprocess_image(image,label):
   image = tf.image.resize(image,img_size)
 
   # mobilenetv2 preprocessing
-  tf.keras.aplications.mobilenet_v2.preprocess_input(image)
+  tf.keras.applications.mobilenet_v2.preprocess_input(image)
   return image, label
 
 # prepare training dataset
